@@ -106,8 +106,8 @@ async function start(){
   auth.languageCode='pt-BR';
   let stops=[], clients=[], creating=false;
   const free=c=>Math.max(0,Math.floor(c.cortes/10)-c.resgatados);
-  const errors={'auth/email-already-in-use':'Este e-mail já tem cadastro.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.','auth/network-request-failed':'Sem conexão com a internet.','permission-denied':'Sem permissão para esta ação.'};
-  const fail=e=>{console.error(e);toast(errors[e.code]||'Não foi possível concluir. Tente novamente.')};
+  const errors={'auth/email-already-in-use':'Este e-mail já tem cadastro.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.','auth/network-request-failed':'Sem conexão com a internet.','permission-denied':'Sem permissão. Confira as regras do Firestore.','auth/operation-not-allowed':'Ative o login por E-mail/senha no Firebase.','auth/configuration-not-found':'Ative o Authentication no Firebase (botão Começar).','not-found':'Crie o banco Firestore no Firebase.'};
+  const fail=e=>{console.error(e);toast(errors[e.code]||'Não foi possível concluir ('+(e.code||e.message)+')')};
 
   fs.onSnapshot(fs.doc(db,'config','loja'),d=>{const c=d.data()||{};info(c);$('cfgAddress').value=c.address||'';$('cfgHours').value=c.hours||''},console.error);
 
@@ -161,8 +161,12 @@ async function start(){
     if(whatsapp.length<10||whatsapp.length>13)return toast('Confira o número de WhatsApp.');
     creating=true;
     try{
-      const {user}=await au.createUserWithEmailAndPassword(auth,$('regEmail').value.trim(),$('regPass').value);
-      await fs.setDoc(fs.doc(db,'clientes',user.uid),{nome,whatsapp,cortes:0,resgatados:0});
+      const email=$('regEmail').value.trim(), pass=$('regPass').value;
+      let cred;
+      try{cred=await au.createUserWithEmailAndPassword(auth,email,pass)}
+      catch(x){if(x.code!=='auth/email-already-in-use')throw x;cred=await au.signInWithEmailAndPassword(auth,email,pass).catch(()=>{throw x})}
+      const ref=fs.doc(db,'clientes',cred.user.uid);
+      if(!(await fs.getDoc(ref)).exists())await fs.setDoc(ref,{nome,whatsapp,cortes:0,resgatados:0});
       closeModal('registerModal');e.target.reset();toast('Cadastro criado!');setTimeout(enter,300);
     }catch(err){fail(err)}finally{creating=false}
   };
