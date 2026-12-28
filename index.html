@@ -62,16 +62,16 @@ footer{background:#08080ae6;text-align:center}
 <div class="form-group"><label>Serviço</label><select class="field" id="bookService"><option>Corte masculino</option><option>Barba</option><option>Corte + barba</option></select></div>
 <div class="form-group"><label>Data desejada</label><input class="field" id="bookDate" type="date" required></div>
 <div class="form-group"><label>Horário desejado</label><select class="field" id="bookTime"><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option></select></div>
-<button class="btn" type="submit">ENVIAR AGENDAMENTO PELO WHATSAPP</button><div class="notice">O pedido será enviado para confirmação. O horário só estará reservado após a confirmação da barbearia.</div>
-</form></div><div class="card"><h3>Atendimento RICKS BARBER</h3><p class="muted">Estamos prontos para cuidar do seu visual.</p><ul class="info"><li id="addressRow" class="hidden"><b>ENDEREÇO</b><span id="addressText"></span></li><li id="hoursRow" class="hidden"><b>HORÁRIOS</b><span id="hoursText"></span></li><li><b>WHATSAPP</b><a id="phoneText" href="https://wa.me/555499284082" target="_blank" rel="noopener">+55 54 9928-4082</a></li></ul><button class="btn outline" onclick="openModal('loginModal')">Acessar minha fidelidade</button><hr style="border-color:var(--line);margin:22px 0"><p class="notice">Ainda não tem cadastro? Crie sua conta para acompanhar seus cortes e recompensas.</p><button class="btn dark" onclick="openModal('registerModal')">Criar cadastro</button></div></div></section>
-<section class="section wrap hidden" id="myArea"><div class="eyebrow">ÁREA DO CLIENTE</div><h2>Olá, <span id="customerName"></span>!</h2><div class="profile-grid"><div class="card"><div class="muted">Cortes acumulados</div><div class="stat" id="customerCount">0/10</div><div class="stamps" id="customerStamps"></div><div class="progress"><span id="customerProgress"></span></div><p class="notice" id="customerNext">Continue acumulando cortes para liberar sua recompensa.</p></div><div class="card"><div class="muted">Seu nível VIP</div><div class="stat" id="customerTier">BRONZE</div><p class="muted" id="customerReward">Nenhuma recompensa disponível no momento.</p><button class="btn hidden" id="codeBtn" style="margin:0 8px 14px 0">RESGATAR CÓDIGO</button><div id="codeBox" class="hidden" style="text-align:center;margin:0 0 18px"><div id="qr" style="display:inline-block;background:#fff;padding:16px;border-radius:10px;line-height:0"></div><div class="stat" id="codeText" style="letter-spacing:6px"></div><p class="notice">Mostre este QR Code ou código no balcão. Vale 1 corte grátis.</p></div><button class="btn hidden" id="adminBtn" style="margin-right:8px">Painel da barbearia</button><button class="btn outline" id="logoutBtn">Sair da conta</button></div></div></section>
+<button class="btn" type="submit">RESERVAR HORÁRIO</button><a class="btn outline hidden" id="waConfirm" target="_blank" rel="noopener">AVISAR A BARBEARIA NO WHATSAPP</a><div class="notice">Entre na sua conta para reservar. O horário fica separado para você e a barbearia confirma.</div>
+</form></div><div class="card"><h3>Atendimento RICKS BARBER</h3><p class="muted">Estamos prontos para cuidar do seu visual.</p><ul class="info"><li id="addressRow" class="hidden"><b>ENDEREÇO</b><span id="addressText"></span></li><li id="hoursRow" class="hidden"><b>HORÁRIOS</b><span id="hoursText"></span></li><li><b>WHATSAPP</b><a id="phoneText" href="https://wa.me/555499284082" target="_blank" rel="noopener">+55 54 9928-4082</a></li></ul><button class="btn outline" onclick="openModal('loginModal')">Acessar minha fidelidade</button><hr style="border-color:var(--line);margin:22px 0"><div id="signupBox"><p class="notice">Ainda não tem cadastro? Crie sua conta para acompanhar seus cortes e recompensas.</p><button class="btn dark" onclick="openModal('registerModal')">Criar cadastro</button></div></div></div></section>
+<section class="section wrap hidden" id="myArea"><div class="eyebrow">ÁREA DO CLIENTE</div><h2>Olá, <span id="customerName"></span>!</h2><div class="profile-grid"><div class="card"><div class="muted">Cortes acumulados</div><div class="stat" id="customerCount">0/10</div><div class="stamps" id="customerStamps"></div><div class="progress"><span id="customerProgress"></span></div><p class="notice" id="customerNext">Continue acumulando cortes para liberar sua recompensa.</p></div><div class="card"><div class="muted">Seu nível VIP</div><div class="stat" id="customerTier">BRONZE</div><p class="muted" id="customerReward">Nenhuma recompensa disponível no momento.</p><button class="btn hidden" id="codeBtn" style="margin:0 8px 14px 0">RESGATAR CÓDIGO</button><div id="codeBox" class="hidden" style="text-align:center;margin:0 0 18px"><div id="qr" style="display:inline-block;background:#fff;padding:16px;border-radius:10px;line-height:0"></div><div class="stat" id="codeText" style="letter-spacing:6px"></div><p class="notice">Mostre este QR Code ou código no balcão. Vale 1 corte grátis.</p></div><button class="btn hidden" id="adminBtn" style="margin-right:8px">Painel da barbearia</button><button class="btn outline" id="logoutBtn">Sair da conta</button></div></div><div class="card" style="margin-top:18px"><div class="muted">Meus horários</div><div id="myBookings"></div></div></section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> RICKS BARBER. Todos os direitos reservados. <br><span style="color:var(--gold);letter-spacing:3px">ESTILO É ATITUDE</span></div></footer>
 
 <a class="wa" href="https://wa.me/555499284082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20RICKS%20BARBER." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.1 19.7L3 29l6.5-1.8A13 13 0 1 0 16 3zm0 23.6c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.800 1 1-3.700-.3-.4A10.600 10.600 0 1 1 16 26.600zm6-7.800c-.3-.2-1.900-1-2.200-1.100-.3-.1-.5-.2-.7.2l-1 1.200c-.2.2-.4.2-.7.100-1.900-1-3.200-1.700-4.400-3.900-.3-.6.300-.5.900-1.700.1-.2.100-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.8.7-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <div class="modal hidden" id="loginModal"><div class="modal-box"><div class="modal-top"><h2>Entrar na conta</h2><button class="x" onclick="closeModal('loginModal')">×</button></div><form class="form" id="loginForm"><div class="form-group"><label>E-mail</label><input class="field" id="loginEmail" type="email" required autocomplete="email"></div><div class="form-group"><label>Senha</label><input class="field" id="loginPass" type="password" required minlength="6" autocomplete="current-password"></div><button class="btn">ENTRAR</button></form><p class="notice"><a href="#" id="resetLink" style="color:var(--gold)">Esqueci minha senha</a></p><p class="notice">Ainda não tem conta? <a href="#" style="color:var(--gold)" onclick="closeModal('loginModal');openModal('registerModal');return false">Cadastre-se aqui.</a></p></div></div>
 <div class="modal hidden" id="registerModal"><div class="modal-box"><div class="modal-top"><h2>Criar conta</h2><button class="x" onclick="closeModal('registerModal')">×</button></div><form class="form" id="registerForm"><div class="form-group"><label>Nome completo</label><input class="field" id="regName" required maxlength="80"></div><div class="form-group"><label>WhatsApp</label><input class="field" id="regPhone" required placeholder="DDD + número" inputmode="tel"></div><div class="form-group"><label>E-mail</label><input class="field" id="regEmail" type="email" required autocomplete="email"></div><div class="form-group"><label>Senha</label><input class="field" id="regPass" type="password" required minlength="6" autocomplete="new-password"></div><button class="btn">CRIAR CADASTRO</button></form><p class="notice">Usamos seu nome e WhatsApp apenas para o programa de fidelidade.</p></div></div>
-<div class="modal hidden" id="adminModal"><div class="modal-box"><div class="modal-top"><h2>Painel da barbearia</h2><button class="x" onclick="closeModal('adminModal')">×</button></div><form class="form" id="redeemForm"><div class="form-group"><label>Código de resgate do cliente</label><input class="field" id="redeemCode" required maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2PQ" style="text-transform:uppercase"></div><button class="btn">DESCONTAR PRÊMIO</button><div class="notice">Ou aponte a câmera do celular para o QR Code do cliente.</div></form><hr style="border-color:var(--line);margin:22px 0"><form class="form" id="settingsForm"><div class="form-group"><label>Endereço</label><input class="field" id="cfgAddress"></div><div class="form-group"><label>Horários</label><input class="field" id="cfgHours"></div><button class="btn">SALVAR</button></form><hr style="border-color:var(--line);margin:22px 0"><h3>Clientes (<span id="total">0</span>)</h3><input class="field" id="search" placeholder="Buscar por nome ou WhatsApp"><div id="adminList"></div></div></div>
+<div class="modal hidden" id="adminModal"><div class="modal-box"><div class="modal-top"><h2>Painel da barbearia</h2><button class="x" onclick="closeModal('adminModal')">×</button></div><h3>Agenda</h3><div id="agendaList"></div><hr style="border-color:var(--line);margin:22px 0"><form class="form" id="redeemForm"><div class="form-group"><label>Código de resgate do cliente</label><input class="field" id="redeemCode" required maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2PQ" style="text-transform:uppercase"></div><button class="btn">DESCONTAR PRÊMIO</button><div class="notice">Ou aponte a câmera do celular para o QR Code do cliente.</div></form><hr style="border-color:var(--line);margin:22px 0"><form class="form" id="settingsForm"><div class="form-group"><label>Endereço</label><input class="field" id="cfgAddress"></div><div class="form-group"><label>Horários</label><input class="field" id="cfgHours"></div><h3>Regras da agenda</h3><div class="form-group"><label>Dias de atendimento</label><div><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="0"> Dom</label><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="1"> Seg</label><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="2"> Ter</label><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="3"> Qua</label><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="4"> Qui</label><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="5"> Sex</label><label style="margin-right:10px;display:inline-block"><input type="checkbox" name="dia" value="6"> Sáb</label></div></div><div class="form-group"><label>Abre às</label><input class="field" id="cfgOpen" type="time" required step="1800"></div><div class="form-group"><label>Início do almoço</label><input class="field" id="cfgLunch1" type="time" required step="1800"></div><div class="form-group"><label>Fim do almoço</label><input class="field" id="cfgLunch2" type="time" required step="1800"></div><div class="form-group"><label>Fecha às</label><input class="field" id="cfgClose" type="time" required step="1800"></div><div class="form-group"><label>Barbeiros atendendo ao mesmo tempo</label><input class="field" id="cfgBarbers" type="number" required min="1" max="6"></div><button class="btn">SALVAR</button></form><hr style="border-color:var(--line);margin:22px 0"><h3>Clientes (<span id="total">0</span>)</h3><input class="field" id="search" placeholder="Buscar por nome ou WhatsApp"><div id="adminList"></div></div></div>
 <div class="toast hidden" id="toast"></div>
 <script>/* qrcode-generator, Kazuhiko Arase, licença MIT */
 //---------------------------------------------------------------------
@@ -2377,10 +2377,11 @@ const WHATS='555499284082';
 const $=id=>document.getElementById(id);
 function phone(v){return (v||'').replace(/\D/g,'')}
 let timer;function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}
-function openModal(id){if(!window.fbReady)return toast('Fidelidade indisponível no momento. Tente novamente em instantes.');$(id).classList.remove('hidden')}
+function openModal(id){if(window.logged&&(id==='loginModal'||id==='registerModal'))return $('myArea').scrollIntoView({behavior:'smooth'});if(!window.fbReady)return toast('Fidelidade indisponível no momento. Tente novamente em instantes.');$(id).classList.remove('hidden')}
 function closeModal(id){$(id).classList.add('hidden')}
 function stamps(el,n){el.innerHTML='';for(let i=0;i<10;i++){let d=document.createElement('div');d.className='stamp'+(i<n?' done':'');d.textContent=i<n?'✓':'✂';el.appendChild(d)}}
-$('bookingForm').addEventListener('submit',e=>{e.preventDefault();let msg=`Olá! Gostaria de solicitar um agendamento na RICKS BARBER.%0A Nome: ${encodeURIComponent($('bookName').value)}%0A WhatsApp: ${encodeURIComponent($('bookPhone').value)}%0A Serviço: ${encodeURIComponent($('bookService').value)}%0A Data: ${$('bookDate').value}%0A Horário: ${$('bookTime').value}`;window.open('https://wa.me/'+WHATS+'?text='+msg,'_blank')});
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();if(window.agendar)return window.agendar();location.href=waLink($('bookName').value,$('bookPhone').value,$('bookService').value,$('bookDate').value,$('bookTime').value)});
+function waLink(nome,zap,servico,data,hora){return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent(`Olá! Gostaria de agendar na RICKS BARBER.\nNome: ${nome}\nWhatsApp: ${zap}\nServiço: ${servico}\nData: ${data.split('-').reverse().join('/')}\nHorário: ${hora}`)}
 function info(c){['address','hours'].forEach(k=>{$(k+'Text').textContent=c[k]||'';$(k+'Row').classList.toggle('hidden',!c[k])})}
 $('year').textContent=new Date().getFullYear();stamps($('publicStamps'),3);
 $('bookDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().split('T')[0];
@@ -2410,12 +2411,97 @@ async function start(){
   const errors={'auth/email-already-in-use':'Este e-mail já tem cadastro.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.','auth/network-request-failed':'Sem conexão com a internet.','permission-denied':'Sem permissão. Confira as regras do Firestore.','auth/operation-not-allowed':'Ative o login por E-mail/senha no Firebase.','auth/configuration-not-found':'Ative o Authentication no Firebase (botão Começar).','not-found':'Crie o banco Firestore no Firebase.'};
   const fail=e=>{console.error(e);toast(errors[e.code]||'Não foi possível concluir ('+(e.code||e.message)+')')};
 
-  fs.onSnapshot(fs.doc(db,'config','loja'),d=>{const c=d.data()||{};info(c);$('cfgAddress').value=c.address||'';$('cfgHours').value=c.hours||''},console.error);
+  const DEF={dias:[1,2,3,4,5,6],abre:'09:00',almocoIni:'11:30',almocoFim:'13:00',fecha:'18:30',barbeiros:1};
+  const DUR={'Corte masculino':1,'Barba':1,'Corte + barba':2}; // blocos de 30 minutos
+  let backToBooking=false, agenda=DEF, taken=new Set(), stopDay=()=>{}, profile=null, myList=[];
+  const min=h=>+h.slice(0,2)*60+ +h.slice(3), hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const br=d=>d.split('-').reverse().join('/');
+  const slotId=(data,m,b)=>data+'_'+hm(m).replace(':','')+'_'+b;
+
+  // horários livres: {hora: {barbeiro, slots}}
+  function freeTimes(){
+    const data=$('bookDate').value, n=DUR[$('bookService').value], out={};
+    if(!data||data<today()||!agenda.dias.includes(new Date(data+'T12:00').getDay()))return out;
+    const now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+    for(const [a,z] of [[agenda.abre,agenda.almocoIni],[agenda.almocoFim,agenda.fecha]])
+      for(let m=min(a);m+n*30<=min(z);m+=30){
+        if(data===today()&&m<=nowMin)continue;
+        for(let b=1;b<=agenda.barbeiros;b++){
+          const slots=Array.from({length:n},(_,i)=>slotId(data,m+i*30,b));
+          if(!slots.some(x=>taken.has(x))){out[hm(m)]={barbeiro:b,slots};break}
+        }
+      }
+    return out;
+  }
+  function renderTimes(){
+    const sel=$('bookTime'), before=sel.value, times=Object.keys(freeTimes());
+    sel.replaceChildren(...(times.length?times.map(t=>new Option(t,t)):[new Option($('bookDate').value?'Sem horários livres neste dia':'Escolha a data primeiro','')]));
+    if(times.includes(before))sel.value=before;
+  }
+  function watchDay(){
+    stopDay();taken=new Set();renderTimes();$('waConfirm').classList.add('hidden');
+    const d=$('bookDate').value;if(!d)return;
+    stopDay=fs.onSnapshot(fs.query(fs.collection(db,'ocupados'),fs.where('data','==',d)),q=>{taken=new Set(q.docs.map(x=>x.id));renderTimes()},fail);
+  }
+
+  fs.onSnapshot(fs.doc(db,'config','loja'),d=>{
+    const c=d.data()||{};info(c);agenda={...DEF,...c.agenda};
+    $('cfgAddress').value=c.address||'';$('cfgHours').value=c.hours||'';
+    document.querySelectorAll('[name=dia]').forEach(x=>x.checked=agenda.dias.includes(+x.value));
+    $('cfgOpen').value=agenda.abre;$('cfgLunch1').value=agenda.almocoIni;$('cfgLunch2').value=agenda.almocoFim;$('cfgClose').value=agenda.fecha;$('cfgBarbers').value=agenda.barbeiros;
+    renderTimes();
+  },console.error);
+
+  async function cancel(a,question){
+    if(!confirm(question))return;
+    const w=fs.writeBatch(db);
+    a.slots.forEach(x=>w.delete(fs.doc(db,'ocupados',x)));
+    w.delete(fs.doc(db,'agendamentos',a.id));
+    await w.commit().then(()=>toast('Horário cancelado.')).catch(fail);
+  }
+  function bookingRows(el,list,admin){
+    const sorted=list.filter(a=>a.data>=today()).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+    el.replaceChildren(...sorted.map(a=>{
+      const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #333';
+      const t=document.createElement('b');t.textContent=br(a.data)+' às '+a.hora+' · '+a.servico;
+      const d=document.createElement('div');d.className='notice';
+      d.textContent=(admin?a.nome+' · '+a.whatsapp+' · barbeiro '+a.barbeiro+' · ':'')+(a.status==='confirmado'?'Confirmado ✅':'Aguardando confirmação');
+      const tools=document.createElement('div');tools.className='admin-tools';
+      const button=(label,cls,f)=>{const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=f;tools.append(b)};
+      if(admin&&a.status!=='confirmado')button('Confirmar','btn',()=>fs.updateDoc(fs.doc(db,'agendamentos',a.id),{status:'confirmado'}).catch(fail));
+      button('Cancelar','btn dark',()=>cancel(a,'Cancelar o horário de '+br(a.data)+' às '+a.hora+'?'));
+      row.append(t,d,tools);return row;
+    }));
+    if(!sorted.length)el.textContent='Nenhum horário marcado.';
+  }
+
+  window.agendar=async()=>{
+    const user=auth.currentUser;
+    if(!user){toast('Entre na sua conta para reservar.');backToBooking=true;return openModal('loginModal')}
+    const data=$('bookDate').value, hora=$('bookTime').value, pick=freeTimes()[hora];
+    if(!pick)return toast('Escolha uma data e um horário livre.');
+    const id=user.uid+'_'+data;
+    if(myList.some(a=>a.id===id))return toast('Você já tem um horário nesse dia. Cancele antes de marcar outro.');
+    const a={uid:user.uid,nome:$('bookName').value.trim(),whatsapp:phone($('bookPhone').value),servico:$('bookService').value,data,hora,barbeiro:pick.barbeiro,slots:pick.slots,status:'pendente'};
+    const w=fs.writeBatch(db);
+    w.set(fs.doc(db,'agendamentos',id),a);
+    pick.slots.forEach(x=>w.set(fs.doc(db,'ocupados',x),{uid:user.uid,data,ag:id}));
+    try{
+      await w.commit();
+      $('waConfirm').href=waLink(a.nome,a.whatsapp,a.servico,data,hora);$('waConfirm').classList.remove('hidden');
+      toast('Horário reservado! Avise a barbearia pelo WhatsApp.');
+    }catch(e){e.code==='permission-denied'?toast('Não foi possível reservar. Esse horário pode ter sido ocupado.'):fail(e)}
+  };
+  $('bookDate').onchange=watchDay;$('bookService').onchange=()=>{renderTimes();$('waConfirm').classList.add('hidden')};
+  watchDay();
 
   function show(c){
     const f=free(c), n=f&&c.cortes%10===0?10:c.cortes%10;
     if(mine&&c.resgatados>mine.resgatados)toast('🎉 Prêmio resgatado! Aproveite seu corte.');
-    mine=c;
+    mine=c;profile=c;
+    if(!$('bookName').value)$('bookName').value=c.nome;
+    if(!$('bookPhone').value)$('bookPhone').value=c.whatsapp;
     const code=f?c.codigo:'';
     $('codeBtn').classList.toggle('hidden',!f||!!code);
     $('codeBox').classList.toggle('hidden',!code);
@@ -2439,12 +2525,13 @@ async function start(){
     $('adminList').replaceChildren(...clients.filter(c=>(c.nome+' '+c.whatsapp).toLowerCase().includes(q)).map(c=>{
       const row=document.createElement('div');row.style.cssText='padding:14px 0;border-bottom:1px solid #333';
       const name=document.createElement('b');name.textContent=c.nome;
-      const info=document.createElement('div');info.className='notice';info.textContent=c.whatsapp+' · '+c.cortes+' cortes · '+free(c)+' grátis';
+      const info=document.createElement('div');info.className='notice';info.textContent=c.whatsapp+' · '+c.cortes+' cortes · '+c.resgatados+' já resgatado(s) · '+free(c)+' disponível(is)';
       const tools=document.createElement('div');tools.className='admin-tools';tools.style.marginTop='8px';
       const button=(label,cls,data,question)=>{const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=()=>{if(confirm(question))fs.updateDoc(fs.doc(db,'clientes',c.id),data()).then(()=>toast('Salvo!')).catch(fail)};tools.append(b)};
       button('+1 corte','btn',()=>({cortes:fs.increment(1)}),'Marcar 1 corte para '+c.nome+'?');
       if(c.cortes>0)button('-1','btn dark',()=>({cortes:fs.increment(-1)}),'Remover 1 corte de '+c.nome+'?');
       if(free(c))button('Resgatar sem código','btn outline',()=>({resgatados:fs.increment(1),codigo:''}),'Resgatar corte grátis de '+c.nome+'?');
+      button('Zerar cartão','btn dark',()=>({cortes:0,resgatados:0,codigo:''}),'Zerar todos os cortes e prêmios de '+c.nome+'? Não dá para desfazer.');
       row.append(name,info,tools);return row;
     }));
   }
@@ -2473,21 +2560,29 @@ async function start(){
   };
 
   au.onAuthStateChanged(auth,async user=>{
-    stops.forEach(f=>f());stops=[];clients=[];mine=null;
+    window.logged=!!user;
+    $('signupBox').classList.toggle('hidden',!!user);
+    stops.forEach(f=>f());stops=[];clients=[];mine=null;myList=[];$('agendaList').replaceChildren();$('myBookings').replaceChildren();$('waConfirm').classList.add('hidden');if(!user){$('bookName').value='';$('bookPhone').value=''}
     $('myArea').classList.add('hidden');$('adminBtn').classList.add('hidden');closeModal('adminModal');$('adminList').replaceChildren();
     if(!user){if(pending){toast('Entre com a conta da barbearia para dar baixa.');openModalWhenReady()}return}
     stops.push(fs.onSnapshot(fs.doc(db,'clientes',user.uid),d=>{if(d.exists())show(d.data());else if(!creating){$('myArea').classList.remove('hidden');$('customerName').textContent='cliente'}},fail));
+    stops.push(fs.onSnapshot(fs.query(fs.collection(db,'agendamentos'),fs.where('uid','==',user.uid)),q=>{myList=q.docs.map(d=>({id:d.id,...d.data()}));bookingRows($('myBookings'),myList,false)},fail));
     try{
       const adm=await fs.getDoc(fs.doc(db,'admins',user.uid));
       if(auth.currentUser?.uid!==user.uid)return;
       if(!adm.exists()){if(pending){clearPending();toast('Este QR Code é para a barbearia escanear.')}return}
       $('adminBtn').classList.remove('hidden');
+      stops.push(fs.onSnapshot(fs.query(fs.collection(db,'agendamentos'),fs.where('data','>=',today())),q=>bookingRows($('agendaList'),q.docs.map(d=>({id:d.id,...d.data()})),true),fail));
       stops.push(fs.onSnapshot(fs.collection(db,'clientes'),{includeMetadataChanges:true},q=>{clients=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.nome.localeCompare(b.nome));list();if(pending&&!q.metadata?.fromCache){const c=pending;clearPending();redeem(c)}},fail));
     }catch(e){fail(e)}
   });
 
   function openModalWhenReady(){setTimeout(()=>openModal('loginModal'),0)}
-  const enter=()=>$('myArea').scrollIntoView({behavior:'smooth'});
+  const enter=()=>{
+    $(backToBooking?'agendar':'myArea').scrollIntoView({behavior:'smooth'});
+    if(backToBooking)toast('Pronto! Agora toque em Reservar horário.');
+    backToBooking=false;
+  };
   $('registerForm').onsubmit=async e=>{
     e.preventDefault();
     const nome=$('regName').value.trim(), whatsapp=phone($('regPhone').value);
@@ -2508,7 +2603,11 @@ async function start(){
   $('resetLink').onclick=async e=>{e.preventDefault();const m=$('loginEmail').value.trim();if(!m)return toast('Digite seu e-mail no campo acima.');try{await au.sendPasswordResetEmail(auth,m);toast('Se houver cadastro, você receberá um e-mail.')}catch(err){fail(err)}};
   $('logoutBtn').onclick=()=>au.signOut(auth).then(()=>toast('Você saiu da conta.')).catch(fail);
   $('adminBtn').onclick=()=>openModal('adminModal');
-  $('settingsForm').onsubmit=e=>{e.preventDefault();fs.setDoc(fs.doc(db,'config','loja'),{address:$('cfgAddress').value.trim(),hours:$('cfgHours').value.trim()}).then(()=>toast('Salvo!')).catch(fail)};
+  $('settingsForm').onsubmit=e=>{
+    e.preventDefault();
+    const a={dias:[...document.querySelectorAll('[name=dia]:checked')].map(x=>+x.value),abre:$('cfgOpen').value,almocoIni:$('cfgLunch1').value,almocoFim:$('cfgLunch2').value,fecha:$('cfgClose').value,barbeiros:+$('cfgBarbers').value};
+    if([a.abre,a.almocoIni,a.almocoFim,a.fecha].some(h=>min(h)%30)||!(a.abre<=a.almocoIni&&a.almocoIni<=a.almocoFim&&a.almocoFim<=a.fecha))return toast('Confira os horários: use horas cheias ou meia hora, em ordem.');
+    fs.setDoc(fs.doc(db,'config','loja'),{address:$('cfgAddress').value.trim(),hours:$('cfgHours').value.trim(),agenda:a}).then(()=>toast('Salvo!')).catch(fail)};
   window.fbReady=true;
 }
 start().catch(console.error);
