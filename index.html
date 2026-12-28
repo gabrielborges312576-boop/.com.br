@@ -2381,7 +2381,16 @@ function openModal(id){if(window.logged&&(id==='loginModal'||id==='registerModal
 function closeModal(id){$(id).classList.add('hidden')}
 function stamps(el,n){el.innerHTML='';for(let i=0;i<10;i++){let d=document.createElement('div');d.className='stamp'+(i<n?' done':'');d.textContent=i<n?'✓':'✂';el.appendChild(d)}}
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();if(window.agendar)return window.agendar();location.href=waLink($('bookName').value,$('bookPhone').value,$('bookService').value,$('bookDate').value,$('bookTime').value)});
-function waLink(nome,zap,servico,data,hora){return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent(`Olá! Gostaria de agendar na RICKS BARBER.\nNome: ${nome}\nWhatsApp: ${zap}\nServiço: ${servico}\nData: ${data.split('-').reverse().join('/')}\nHorário: ${hora}`)}
+function waLink(nome,zap,servico,data,hora){
+  let n=phone(zap);if(n.length>11&&n.startsWith('55'))n=n.slice(2);
+  const fone=n.length>=10?`(${n.slice(0,2)}) ${n.slice(2,-4)}-${n.slice(-4)}`:zap;
+  const d=new Date(data+'T12:00'), dia=isNaN(d)?'':d.toLocaleDateString('pt-BR',{weekday:'long'});
+  const texto=['*RICKS BARBER*','_Solicitação de agendamento_','','Olá! Gostaria de confirmar meu horário.','',
+    `*Cliente:* ${nome}`,`*Contato:* ${fone}`,`*Serviço:* ${servico}`,
+    `*Data:* ${data.split('-').reverse().join('/')}${dia?' ('+dia+')':''}`,`*Horário:* ${hora}`,'',
+    'Aguardo a confirmação. Obrigado!'].join('\n');
+  return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent(texto);
+}
 function info(c){['address','hours'].forEach(k=>{$(k+'Text').textContent=c[k]||'';$(k+'Row').classList.toggle('hidden',!c[k])})}
 $('year').textContent=new Date().getFullYear();stamps($('publicStamps'),3);
 $('bookDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().split('T')[0];
