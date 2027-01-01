@@ -64,8 +64,8 @@ const loaderURL='https://tevy.dev/models/wheel-loader/v1/lod0.glb';
 const dumpURL='https://tevy.dev/models/dump-truck/v1/lod0.glb';
 let vehicles={},type='loader',speed=0,heading=0,keys={},cameraMode=0,arm=0,bed=0,playing=false;
 const assetURLs={
- loader:'https://tevy.dev/models/wheel-loader/v1/lod0.glb',
- dump:'https://tevy.dev/models/dump-truck/v1/lod0.glb'
+ loader:'https://www.innerscene.com/api/library/wheel-loader-da80dfd2/download',
+ dump:'https://www.innerscene.com/api/library/articulated-dump-truck-30-t-1eaa4e11/download'
 };
 function make(which){
  let root=new THREE.Group();
@@ -87,14 +87,21 @@ function make(which){
        if(o.material){o.material.side=THREE.DoubleSide}
      }
    });
-   const bounds=new THREE.Box3().setFromObject(model);
-   const size=bounds.getSize(new THREE.Vector3());
-   const center=bounds.getCenter(new THREE.Vector3());
-   model.position.sub(center);
-   // Tevy assets are authored in metres with Y up; preserve proportions.
-   const targetLength=which==='loader'?7.8:9.2;
+   // Normalize the real GLB model: keep its wheels on the ground and
+   // scale by its longest horizontal axis without flattening proportions.
+   let bounds=new THREE.Box3().setFromObject(model);
+   let size=bounds.getSize(new THREE.Vector3());
+   if(size.x>size.z) model.rotation.y=Math.PI/2;
+   bounds=new THREE.Box3().setFromObject(model);
+   size=bounds.getSize(new THREE.Vector3());
+   const targetLength=which==='loader'?7.8:9.5;
    const actualLength=Math.max(size.x,size.z);
    model.scale.setScalar(targetLength/actualLength);
+   bounds=new THREE.Box3().setFromObject(model);
+   const center=bounds.getCenter(new THREE.Vector3());
+   model.position.x-=center.x;
+   model.position.z-=center.z;
+   model.position.y-=bounds.min.y;
    root.add(model);
    root.userData.model=model;
    root.userData.loaded=true;
@@ -106,12 +113,12 @@ function make(which){
    if(xhr.total)status.textContent='Baixando modelo '+which+'… '+Math.round(xhr.loaded/xhr.total*100)+'%';
  },err=>{
    console.error('Erro ao carregar modelo 3D:',which,err);
-   status.textContent='Falha ao baixar o modelo. Abra o HTML com internet e tente novamente.';
+   status.textContent='Não foi possível baixar o modelo 3D. Verifique a internet e tente novamente; nenhum veículo quadrado será usado.';
  });
  return root;
 }
 make('loader');make('dump');
-function choose(t){type=t;Object.keys(vehicles).forEach(k=>vehicles[k].visible=k===t&&vehicles[k].userData.loaded);vehicles[t].position.set(0,0,10);vehicles[t].rotation.y=Math.PI;speed=0;document.getElementById('vname').textContent=t==='loader'?'CARREGADEIRA ARTICULADA':'CAMINHÃO ARTICULADO ADT';if(!vehicles[t].userData.loaded)document.getElementById('status').textContent='Aguardando o modelo 3D '+(t==='loader'?'da carregadeira':'do caminhão')+'…'}
+function choose(t){type=t;Object.keys(vehicles).forEach(k=>vehicles[k].visible=k===t&&vehicles[k].userData.loaded);vehicles[t].position.set(0,0,10);vehicles[t].rotation.y=Math.PI;speed=0;document.getElementById('vname').textContent=t==='loader'?'CARREGADEIRA ARTICULADA':'CAMINHÃO ARTICULADO ADT';if(!vehicles[t].userData.loaded)document.getElementById('status').textContent='Baixando modelo 3D real '+(t==='loader'?'da carregadeira':'do caminhão')+'…'}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>choose(b.dataset.v));choose('loader');
 document.getElementById('start').onclick=()=>{playing=true;document.getElementById('garage').style.display='none'};
 document.getElementById('garageBtn').onclick=()=>document.getElementById('garage').style.display='grid';
@@ -127,7 +134,7 @@ let parts=v.userData.parts||{};if(type==='loader'){if(parts['lift_arms'])parts['
 document.getElementById('speed').textContent=Math.round(Math.abs(speed)*2.2);document.getElementById('gear').textContent='MARCHA '+(speed>1?'D':speed< -1?'R':'N')}
 if(v){let pos=v.position,yaw=v.rotation.y,target,look;if(cameraMode===0){target=new THREE.Vector3(pos.x-Math.sin(yaw)*10,5.4,pos.z-Math.cos(yaw)*10);look=new THREE.Vector3(pos.x,1.3,pos.z)}else if(cameraMode===1){target=new THREE.Vector3(pos.x-Math.sin(yaw)*17,10,pos.z-Math.cos(yaw)*17);look=new THREE.Vector3(pos.x,0,pos.z)}else{target=new THREE.Vector3(pos.x+Math.sin(yaw)*.4,2.5,pos.z+Math.cos(yaw)*.4);look=new THREE.Vector3(pos.x+Math.sin(yaw)*12,2,pos.z+Math.cos(yaw)*12)}camera.position.lerp(target,.12);camera.lookAt(look)}
 renderer.render(scene,camera)}
-frame();document.getElementById('status').textContent='Jogo iniciado. Baixando máquinas 3D com texturas…';
+frame();document.getElementById('status').textContent='Carregando modelos 3D reais. Aguarde a confirmação antes de entrar.';
 } catch(err) {
  console.error('Falha ao iniciar o jogo:',err);
  const status=document.getElementById('status');
