@@ -2,23 +2,23 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>WAREHOUSE STRIKE — FPS</title>
+<title>WAREHOUSE STRIKE — FPS | Edição Melhorada</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080a0d;font-family:Arial,sans-serif;color:#fff;touch-action:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#aeb9bd;font-family:Arial,sans-serif;color:#fff;touch-action:none}
 #game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none}
 #top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 5px #000}
-.brand{font-weight:900;letter-spacing:2px;font-size:13px;color:#e4b84f}.sub{font-size:10px;color:#bbb;letter-spacing:1px;margin-top:4px}
+.brand{font-weight:900;letter-spacing:2px;font-size:13px;color:#ffd36a}.sub{font-size:10px;color:#f0f3f4;letter-spacing:1px;margin-top:4px}
 #stats{text-align:right;font-weight:bold;font-size:13px;line-height:1.7}
 #cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.9}
-#cross:before,#cross:after{content:"";position:absolute;background:#d7e5d1;box-shadow:0 0 5px #9eff76}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000,0 0 7px #000}
 #cross:before{width:2px;height:18px;left:8px}#cross:after{height:2px;width:18px;top:8px}
 #message{position:absolute;top:60px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;color:#e7c46b;text-shadow:0 2px 5px #000;white-space:nowrap}
 #bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end}
-#help{font-size:10px;line-height:1.6;color:#ddd;text-shadow:0 2px 5px #000}
-#fire{pointer-events:auto;width:76px;height:76px;border-radius:50%;border:2px solid #e4b84f;background:#241d12dd;color:#ffdc80;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px #d39b3044}
-#reload{pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1px solid #ddd8;background:#16191dcc;color:#fff;font-size:10px;font-weight:bold}
-#fullscreen{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff66;background:#111a;color:#fff;font-size:17px}
+#help{font-size:11px;line-height:1.7;color:#fff;text-shadow:0 2px 7px #000,0 0 3px #000;font-weight:700}
+#fire{pointer-events:auto;width:82px;height:82px;border-radius:50%;border:3px solid #ffe08a;background:#9c3e20ee;color:#fff;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px #d39b3044}
+#reload{pointer-events:auto;width:66px;height:58px;border-radius:18px;border:1px solid #fff;background:#17232beF;color:#fff;font-size:9px;font-weight:900;box-shadow:0 4px 14px #0008}
+#fullscreen{pointer-events:auto;width:44px;height:44px;border-radius:14px;border:1px solid #fff;background:#17232bee;color:#fff;font-size:17px}
 #actions{display:flex;align-items:end;gap:12px;pointer-events:none}
 #lookHint{position:fixed;right:14px;top:50%;transform:translateY(-50%);font-size:9px;color:#ffffff88;letter-spacing:1px;text-shadow:0 2px 5px #000;pointer-events:none}
 @media(pointer:fine){#stick{display:none!important}}
@@ -27,11 +27,11 @@
 #actions button{pointer-events:auto}
 #stick{position:fixed;left:20px;bottom:22px;width:112px;height:112px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;pointer-events:auto;display:none}
 #nub{position:absolute;width:42px;height:42px;left:34px;top:34px;border-radius:50%;background:#e2bd6877;border:1px solid #ffe2a0}
-#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#050608bb,#050608ee);z-index:5}
-.panel{width:min(420px,88vw);padding:28px;border:1px solid #b58b3e;background:linear-gradient(145deg,#1b1b1b,#08090b);box-shadow:0 20px 80px #000;text-align:center}
-.panel h1{margin:0;color:#e7bd62;letter-spacing:4px;font-size:25px}.panel p{color:#aaa;font-size:12px;line-height:1.7}
-#play{background:#b78c3e;color:#100d08;border:0;padding:14px 28px;font-weight:900;letter-spacing:2px;margin-top:10px}
-#tip{font-size:10px;color:#777!important}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17232bdc,#050608ee);z-index:5}
+.panel{width:min(460px,90vw);padding:30px;border:1px solid #e0b85f;border-radius:18px;background:linear-gradient(145deg,#29363b,#101719);box-shadow:0 20px 80px #000;text-align:center}
+.panel h1{margin:0;color:#e7bd62;letter-spacing:4px;font-size:25px}.panel p{color:#e3e9e9;font-size:13px;line-height:1.75}
+#play{background:linear-gradient(135deg,#f0c768,#b7832e);color:#17120a;border:0;border-radius:9px;padding:15px 30px;font-size:13px;font-weight:900;letter-spacing:1.5px;margin-top:10px;box-shadow:0 6px 20px #0006}
+#tip{font-size:11px;color:#c6d0d0!important}
 @media(pointer:coarse){.panel{padding:22px}.panel h1{font-size:22px}}
 @media(pointer:coarse){#stick{display:block}#help{max-width:180px}#bottom{bottom:14px;left:14px;right:14px}#fire{width:82px;height:82px}#reload{width:60px;height:60px}}
 @media(orientation:portrait) and (pointer:coarse){#message{top:52px;font-size:10px}#help{font-size:9px}#bottom{bottom:12px}}
@@ -40,35 +40,38 @@
 <body>
 <div id="game"></div>
 <div id="hud">
- <div id="top"><div><div class="brand">WAREHOUSE STRIKE</div><div class="sub">INDUSTRIAL TEST RANGE // 01</div></div><div id="stats">ALVOS: <span id="score">0</span><br>MUNIÇÃO: ∞</div></div>
- <div id="message">CENTRO DE TREINAMENTO</div><div id="cross"></div>
- <div id="bottom"><div id="help">WASD / ANALÓGICO: MOVER<br>MOUSE / ARRASTE: OLHAR 360°<br>FIRE: DISPARAR</div><div id="actions"><button id="fullscreen" aria-label="Tela cheia">⛶</button><button id="reload">RELOAD</button><button id="fire">FIRE</button></div></div>
+ <div id="top"><div><div class="brand">WAREHOUSE STRIKE</div><div class="sub">INDUSTRIAL TEST RANGE // 01</div></div><div id="stats">ALVOS: <span id="score">0</span> / 4<br>MUNIÇÃO: <span id="ammo">12</span> / 12</div></div>
+ <div id="message">MISSÃO: ACERTE TODOS OS ALVOS</div><div id="cross"></div>
+ <div id="bottom"><div id="help">WASD / ANALÓGICO: MOVER<br>MOUSE / ARRASTE: OLHAR 360°<br>FIRE: DISPARAR</div><div id="actions"><button id="fullscreen" aria-label="Tela cheia">⛶</button><button id="reload">RECARREGAR</button><button id="fire">FIRE</button></div></div>
  <div id="lookHint">OLHAR LIVRE 360°</div>
 </div>
 <div id="stick"><div id="nub"></div></div>
-<div id="start"><div class="panel"><h1>WAREHOUSE<br>STRIKE</h1><p>Treinamento FPS em um armazém industrial abandonado.<br>Alvos de papel, iluminação volumétrica simulada e cenário destrutível.</p><button id="play">INICIAR MISSÃO</button><p id="tip">No computador: clique para capturar o mouse. No celular: use o analógico e arraste a tela.</p></div></div>
+<div id="start"><div class="panel"><h1>WAREHOUSE<br>STRIKE</h1><p>Campo de treinamento FPS com ambiente mais iluminado, alvos destacados e caixas destrutíveis.<br>Encontre os 4 alvos e pratique sua mira.</p><button id="play">INICIAR MISSÃO</button><p id="tip">PC: WASD para andar, mouse para mirar e clique para atirar.<br>Celular: analógico para andar, arraste a tela para mirar e FIRE para atirar.</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x171a1c);scene.fog=new THREE.FogExp2(0x171a1c,.027);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xaab7bb);scene.fog=new THREE.FogExp2(0xaab7bb,.012);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,120);camera.position.set(0,1.7,7);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.querySelector('#game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9ba9b5,0x30241a,1.25));
-const sun=new THREE.DirectionalLight(0xffd49a,3.2);sun.position.set(-7,12,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=16;sun.shadow.camera.bottom=-16;scene.add(sun);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;document.querySelector('#game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe8f5ff,0x6c6253,2.0));
+const sun=new THREE.DirectionalLight(0xffe2b4,4.2);sun.position.set(-7,12,4);sun.castShadow=false;scene.add(sun);
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const concrete=mat(0x55534d),rust=mat(0x593c2b),dark=mat(0x252729),wood=mat(0x68452b),gold=mat(0xc39438,.3,.8);
+const concrete=mat(0x777b78),rust=mat(0x805b43),dark=mat(0x353a3b),wood=mat(0x8a6443),gold=mat(0xd5a747,.3,.8);
 function box(w,h,d,x,y,z,material,shadow=true){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
-box(34,.5,30,0,-.28,-5,mat(0x383a38));
-box(34,.4,30,0,8,-5,mat(0x292c2d));
+box(34,.5,30,0,-.28,-5,mat(0x777d7b));
+// Linhas de segurança e marcações no piso para melhorar a leitura do espaço
+for(let x=-14;x<=14;x+=4){let stripe=box(.045,.012,27,x,-.015,-5,mat(0xc9c4a8),false)}
+for(let z=-17;z<=5;z+=4){box(30,.012,.045,0,-.012,z,mat(0xc9c4a8),false)}
+box(34,.4,30,0,8,-5,mat(0x62696b));
 for(let x=-16;x<=16;x+=4){box(.35,8,.4,x,3.8,-5,concrete);box(34,.22,.28,0,7.5,-5,mat(0x4b4d4b));}
-box(.4,8,30,-17,3.8,-5,rust);box(.4,8,30,17,3.8,-5,rust);box(34,8,.4,0,3.8,-20,rust);
+box(.4,8,30,-17,3.8,-5,mat(0x8a6046));box(.4,8,30,17,3.8,-5,mat(0x8a6046));box(34,8,.4,0,3.8,-20,mat(0x8a6046));
 // brick-like wall relief
-for(let row=0;row<13;row++)for(let col=0;col<18;col++){let x=-16.1+col*1.85+(row%2)*.9;box(1.72,.42,.12,x,.55+row*.58,-19.72,mat((row+col)%3?0x674735:0x76513a),false)}
+const brickMats=[mat(0x674735),mat(0x76513a)];for(let row=0;row<9;row++)for(let col=0;col<13;col++){let x=-15.8+col*2.55+(row%2)*1.25;box(2.35,.48,.12,x,.55+row*.78,-19.72,brickMats[(row+col)%2],false)}
 // windows with grid and warm shafts
 for(let x of [-11,-5,1,7,13]){
- box(3.4,2.7,.12,x,5.8,-19.65,mat(0x8e9a9b,.25));
+ box(3.4,2.7,.12,x,5.8,-19.65,mat(0xc9d9df,.22));
  for(let dx of [-1.5,0,1.5])box(.07,2.8,.1,x+dx,5.8,-19.52,dark,false);
  for(let y of [4.5,5.8,7.1])box(3.5,.07,.1,x,y,-19.5,dark,false);
- let beam=new THREE.Mesh(new THREE.ConeGeometry(2.2,13,24,1,true),new THREE.MeshBasicMaterial({color:0xffd49a,transparent:true,opacity:.075,side:THREE.DoubleSide,depthWrite:false}));beam.position.set(x*.9,1.7,-12);beam.rotation.x=Math.PI;scene.add(beam);
+ let beam=new THREE.Mesh(new THREE.ConeGeometry(2.2,13,24,1,true),new THREE.MeshBasicMaterial({color:0xffd49a,transparent:true,opacity:.11,side:THREE.DoubleSide,depthWrite:false}));beam.position.set(x*.9,1.7,-12);beam.rotation.x=Math.PI;scene.add(beam);
 }
 for(let x=-14;x<=14;x+=2)box(.035,.05,30,x,7.85,-5,mat(0x55595a),false);
 for(let z=-18;z<8;z+=3)box(34,.05,.05,0,7.82,z,mat(0x55595a),false);
@@ -79,7 +82,7 @@ for(let i=0;i<5;i++){let b=box(1.6,1.4,1.4,-10+i*1.9,.7,-9,wood);b.rotation.y=(i
 for(let i=0;i<4;i++)box(2.2,1.1,1.1,10+i%2*2,.55,-15-Math.floor(i/2)*1.5,wood);
 // paper targets
 const targets=[];
-for(let i=0;i<4;i++){let g=new THREE.Group();g.position.set(-7+i*4.5,1.8,-14.5);let board=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.55,.08),mat(0xd9d0b9));g.add(board);let ring=new THREE.Mesh(new THREE.RingGeometry(.12,.48,40),new THREE.MeshBasicMaterial({color:0x282521}));ring.position.z=.05;g.add(ring);let bull=new THREE.Mesh(new THREE.CircleGeometry(.12,32),new THREE.MeshBasicMaterial({color:0x9c3c2c}));bull.position.z=.055;g.add(bull);scene.add(g);targets.push(g)}
+for(let i=0;i<4;i++){let g=new THREE.Group();g.position.set(-7+i*4.5,1.8,-14.5);let board=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.55,.08),mat(0xf0e8d5));board.userData.target=true;g.add(board);let ring=new THREE.Mesh(new THREE.RingGeometry(.12,.48,40),new THREE.MeshBasicMaterial({color:0x171717}));ring.userData.target=true;ring.position.z=.05;g.add(ring);let bull=new THREE.Mesh(new THREE.CircleGeometry(.12,32),new THREE.MeshBasicMaterial({color:0xd52e25}));bull.userData.target=true;bull.position.z=.055;g.add(bull);scene.add(g);targets.push(g)}
 // weapon procedural model
 const gun=new THREE.Group();camera.add(gun);scene.add(camera);gun.position.set(.24,-.32,-.78);gun.scale.set(1.48,1.48,1.48);gun.rotation.set(-.04,-.08,0);
 let slide=new THREE.Mesh(new THREE.BoxGeometry(.22,.17,.65),mat(0x303337,.32,.8));slide.position.set(0,.08,-.12);gun.add(slide);
@@ -90,13 +93,13 @@ let lens=new THREE.Mesh(new THREE.BoxGeometry(.09,.07,.02),new THREE.MeshBasicMa
 for(let i=0;i<5;i++){let line=box(.17,.012,.035,0,0,0,mat(0x777b80,.4,.8),false);line.position.set(0,.17,-.33+i*.09);gun.add(line)}
 // gloves
 let glove=new THREE.Mesh(new THREE.BoxGeometry(.25,.19,.34),mat(0x252b27));glove.position.set(-.1,-.23,.26);gun.add(glove);
-let dustGeo=new THREE.BufferGeometry(),dust=[];for(let i=0;i<650;i++)dust.push((Math.random()-.5)*30,Math.random()*7,(Math.random()-.5)*27-5);dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dust,3));let dustPts=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd9c9a7,size:.035,transparent:true,opacity:.45}));scene.add(dustPts);
+let dustGeo=new THREE.BufferGeometry(),dust=[];for(let i=0;i<220;i++)dust.push((Math.random()-.5)*30,Math.random()*7,(Math.random()-.5)*27-5);dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dust,3));let dustPts=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd9c9a7,size:.025,transparent:true,opacity:.32}));scene.add(dustPts);
 let sparks=[],debris=[],smoke=[];const ray=new THREE.Raycaster();let score=0,recoil=0,ammo=12,reloading=false,vel=new THREE.Vector3(),yaw=0,pitch=0,keys={},started=false,dragPointer=null,lastX=0,lastY=0;
 const lookSpeed=.0032;
 function look(dx,dy){yaw-=dx*lookSpeed;pitch-=dy*lookSpeed;pitch=THREE.MathUtils.clamp(pitch,-Math.PI/2+.035,Math.PI/2-.035)}
-function updateAmmo(){document.querySelector('#stats').innerHTML='ALVOS: <span id="score">'+score+'</span><br>MUNIÇÃO: '+ammo+' / 12'}
-function reload(){if(!started||reloading||ammo===12)return;reloading=true;document.querySelector('#message').textContent='RECARREGANDO...';setTimeout(()=>{ammo=12;reloading=false;updateAmmo();document.querySelector('#message').textContent='CENTRO DE TREINAMENTO'},850)}
-function shoot(){if(!started||reloading)return;if(ammo<=0){reload();return}ammo--;updateAmmo();recoil=.16;let origin=camera.position.clone(),dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);ray.set(origin,dir);let hits=ray.intersectObjects([...targets,...destructibles],true);let end=origin.clone().add(dir.clone().multiplyScalar(22));if(hits.length){let h=hits[0];end.copy(h.point);let target=targets.find(t=>t===h.object.parent||t===h.object.parent?.parent);if(target){target.visible=false;score++;updateAmmo();}let block=destructibles.find(b=>b===h.object);if(block){scene.remove(block);destructibles.splice(destructibles.indexOf(block),1);for(let n=0;n<8;n++){let p=box(.18,.18,.18,block.position.x,block.position.y,block.position.z,concrete);debris.push({o:p,v:new THREE.Vector3((Math.random()-.5)*4,Math.random()*4,(Math.random()-.5)*4),life:2})}}}
+function updateAmmo(){document.querySelector('#score').textContent=score;document.querySelector('#ammo').textContent=ammo}
+function reload(){if(!started||reloading||ammo===12)return;reloading=true;document.querySelector('#message').textContent='RECARREGANDO...';setTimeout(()=>{ammo=12;reloading=false;updateAmmo();document.querySelector('#message').textContent=score===4?'MISSÃO CONCLUÍDA! TODOS OS ALVOS ATINGIDOS':'MISSÃO: ACERTE TODOS OS ALVOS'},850)}
+function shoot(){if(!started||reloading)return;if(ammo<=0){reload();return}ammo--;updateAmmo();recoil=.16;let origin=camera.position.clone(),dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);ray.set(origin,dir);let hits=ray.intersectObjects([...targets,...destructibles],true);let end=origin.clone().add(dir.clone().multiplyScalar(22));if(hits.length){let h=hits[0];end.copy(h.point);let target=targets.find(t=>t===h.object.parent||t===h.object.parent?.parent||t===h.object.parent?.parent?.parent);if(target){target.visible=false;score++;updateAmmo();document.querySelector('#message').textContent=score===4?'MISSÃO CONCLUÍDA! TODOS OS ALVOS ATINGIDOS':'ALVO ATINGIDO! CONTINUE';}let block=destructibles.find(b=>b===h.object);if(block){scene.remove(block);destructibles.splice(destructibles.indexOf(block),1);for(let n=0;n<8;n++){let p=box(.18,.18,.18,block.position.x,block.position.y,block.position.z,concrete);debris.push({o:p,v:new THREE.Vector3((Math.random()-.5)*4,Math.random()*4,(Math.random()-.5)*4),life:2})}}}
 let points=[origin.clone().add(dir.clone().multiplyScalar(.6)),end];let geo=new THREE.BufferGeometry().setFromPoints(points);let beam=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x7dff75}));scene.add(beam);setTimeout(()=>{scene.remove(beam);geo.dispose()},160);
 for(let n=0;n<12;n++){let p=new THREE.Mesh(new THREE.SphereGeometry(.025,6,6),new THREE.MeshBasicMaterial({color:n%2?0xffd27a:0xff8c35}));p.position.copy(end);scene.add(p);sparks.push({o:p,v:new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,(Math.random()-.5)*3),life:.35})}
 let puff=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xaaaaaa,transparent:true,opacity:.35}));puff.position.copy(gun.localToWorld(new THREE.Vector3(0,.08,-.6)));scene.add(puff);smoke.push({o:puff,life:.7});
@@ -116,9 +119,9 @@ document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arro
 document.addEventListener('contextmenu',e=>e.preventDefault());
 const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let joy={x:0,y:0};stick.addEventListener('pointerdown',e=>{stick.setPointerCapture(e.pointerId);moveJoy(e)});stick.addEventListener('pointermove',e=>{if(e.buttons)moveJoy(e)});stick.addEventListener('pointerup',resetJoy);stick.addEventListener('pointercancel',resetJoy);function resetJoy(){joy={x:0,y:0};nub.style.transform='translate(0,0)'}function moveJoy(e){let r=stick.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),l=Math.hypot(x,y),k=Math.min(1,48/(l||1));joy={x:x*k/48,y:y*k/48};nub.style.transform=`translate(${joy.x*48}px,${joy.y*48}px)`}
 document.querySelector('#play').onclick=()=>{started=true;document.querySelector('#start').style.display='none';if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
-let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);move.addScaledVector(forward,-joy.y);move.addScaledVector(right,joy.x);if(move.length()>0){move.normalize().multiplyScalar((keys.shift?6.2:4.2)*dt);camera.position.add(move)}camera.position.x=THREE.MathUtils.clamp(camera.position.x,-15,15);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-18,7);camera.position.y=1.7;
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(!started){clock.getDelta();return;}camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);move.addScaledVector(forward,-joy.y);move.addScaledVector(right,joy.x);if(move.length()>0){move.normalize().multiplyScalar((keys.shift?6.2:4.2)*dt);camera.position.add(move)}camera.position.x=THREE.MathUtils.clamp(camera.position.x,-15,15);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-18,7);camera.position.y=1.7;
 recoil=Math.max(0,recoil-dt*.8);gun.position.z=-.78+recoil;gun.rotation.x=-.04-recoil*.8;
 for(let arr of [sparks,debris,smoke])for(let i=arr.length-1;i>=0;i--){let p=arr[i];p.life-=dt;if(p.v){p.o.position.addScaledVector(p.v,dt);p.v.y-=5*dt}if(p.o.scale&&arr===smoke)p.o.scale.multiplyScalar(1+dt*1.8);if(p.life<=0){scene.remove(p.o);arr.splice(i,1)}}
 dustPts.rotation.y+=dt*.012;renderer.render(scene,camera)}animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25))});
 </script></body></html>
