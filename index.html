@@ -1,144 +1,124 @@
 <!doctype html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Estradas do Sul 3D</title>
+<title>WAREHOUSE STRIKE — FPS</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8bbdce;font-family:Arial;color:#fff;touch-action:none}
-#view{position:fixed;inset:0}canvas{display:block}
-#top{position:fixed;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.panel{background:#10201edb;border:1px solid #ffffff40;border-radius:12px;padding:9px 12px;font-size:11px}
-#brand{font-weight:900;letter-spacing:1px}small{display:block;color:#b9cbc3;font-size:8px;margin-top:4px}
-#stats{text-align:right}#speed{font-size:22px;color:#ffc23b;font-weight:900}
-button{background:#12231feF;color:white;border:1px solid #ffffff55;border-radius:10px;padding:11px 12px;font-weight:bold;font-size:11px;touch-action:none}
-button:active{background:#e9ad25;color:#171717}
-#right{position:fixed;right:9px;top:78px;display:grid;gap:7px}
-#steer{position:fixed;left:10px;bottom:12px;display:grid;grid-template-columns:54px 54px;gap:5px}
-#steer button{height:52px;font-size:21px;padding:0}
-#pedals{position:fixed;left:126px;bottom:12px;display:flex;gap:6px;align-items:end}
-#pedals button{width:64px;height:75px}#pedals [data-k=go]{height:90px;background:#245e3e}
-#work{position:fixed;right:9px;bottom:12px;display:grid;gap:6px}
-#garage{position:fixed;inset:0;background:#07110fdf;display:grid;place-items:center;padding:18px}
-.box{width:min(440px,100%);background:#10201f;border:1px solid #ffffff45;border-radius:18px;padding:20px}
-h1{font-size:22px;margin:0 0 8px}.box p{font-size:13px;line-height:1.5;color:#c4d0cb}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.choices button{text-align:left;min-height:72px}.choices b{display:block;color:#ffc13a;margin-bottom:6px}
-#start{width:100%;background:#f4b72f;color:#171717;padding:15px;font-size:14px}
-#status{font-size:11px;color:#bdc9c3;margin-top:10px}
-#hint{position:fixed;top:75px;left:50%;transform:translateX(-50%);font-size:10px;background:#142521cc;padding:7px 10px;border-radius:20px;white-space:nowrap}
-@media(max-width:390px){#pedals{left:112px}#pedals button{width:57px}#work button{padding:10px 8px;font-size:10px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080a0d;font-family:Arial,sans-serif;color:#fff;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 5px #000}
+.brand{font-weight:900;letter-spacing:2px;font-size:13px;color:#e4b84f}.sub{font-size:10px;color:#bbb;letter-spacing:1px;margin-top:4px}
+#stats{text-align:right;font-weight:bold;font-size:13px;line-height:1.7}
+#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.9}
+#cross:before,#cross:after{content:"";position:absolute;background:#d7e5d1;box-shadow:0 0 5px #9eff76}
+#cross:before{width:2px;height:18px;left:8px}#cross:after{height:2px;width:18px;top:8px}
+#message{position:absolute;top:60px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;color:#e7c46b;text-shadow:0 2px 5px #000;white-space:nowrap}
+#bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end}
+#help{font-size:10px;line-height:1.6;color:#ddd;text-shadow:0 2px 5px #000}
+#fire{pointer-events:auto;width:76px;height:76px;border-radius:50%;border:2px solid #e4b84f;background:#241d12dd;color:#ffdc80;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px #d39b3044}
+#reload{pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1px solid #ddd8;background:#16191dcc;color:#fff;font-size:10px;font-weight:bold}
+#fullscreen{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff66;background:#111a;color:#fff;font-size:17px}
+#actions{display:flex;align-items:end;gap:12px;pointer-events:none}
+#lookHint{position:fixed;right:14px;top:50%;transform:translateY(-50%);font-size:9px;color:#ffffff88;letter-spacing:1px;text-shadow:0 2px 5px #000;pointer-events:none}
+@media(pointer:fine){#stick{display:none!important}}
+@media(max-width:700px){#top{top:10px;left:12px;right:12px}.brand{font-size:11px}#stats{font-size:11px}#fullscreen{width:38px;height:38px}}
+#actions{display:flex;align-items:end;gap:12px;pointer-events:none}
+#actions button{pointer-events:auto}
+#stick{position:fixed;left:20px;bottom:22px;width:112px;height:112px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;pointer-events:auto;display:none}
+#nub{position:absolute;width:42px;height:42px;left:34px;top:34px;border-radius:50%;background:#e2bd6877;border:1px solid #ffe2a0}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#050608bb,#050608ee);z-index:5}
+.panel{width:min(420px,88vw);padding:28px;border:1px solid #b58b3e;background:linear-gradient(145deg,#1b1b1b,#08090b);box-shadow:0 20px 80px #000;text-align:center}
+.panel h1{margin:0;color:#e7bd62;letter-spacing:4px;font-size:25px}.panel p{color:#aaa;font-size:12px;line-height:1.7}
+#play{background:#b78c3e;color:#100d08;border:0;padding:14px 28px;font-weight:900;letter-spacing:2px;margin-top:10px}
+#tip{font-size:10px;color:#777!important}
+@media(pointer:coarse){.panel{padding:22px}.panel h1{font-size:22px}}
+@media(pointer:coarse){#stick{display:block}#help{max-width:180px}#bottom{bottom:14px;left:14px;right:14px}#fire{width:82px;height:82px}#reload{width:60px;height:60px}}
+@media(orientation:portrait) and (pointer:coarse){#message{top:52px;font-size:10px}#help{font-size:9px}#bottom{bottom:12px}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
-</head><body>
-<div id="view"></div>
-<div id="top"><div id="brand" class="panel">ESTRADAS DO SUL 3D<small>SIMULADOR DE MÁQUINAS PESADAS</small></div><div id="stats" class="panel"><span id="vname">CARREGADEIRA ARTICULADA</span><br><span id="speed">0</span> km/h<br><span id="gear">MARCHA N</span></div></div>
-<div id="hint">Segure ACELERAR para andar • ◀ ▶ para virar</div>
-<div id="right"><button id="camera">CÂMERA: EXTERNA</button><button id="swap">TROCAR VEÍCULO</button><button id="reset">REPOSICIONAR</button></div>
-<div id="steer"><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="brake">▼</button><button data-k="horn">♪</button></div>
-<div id="pedals"><button data-k="go">ACELERAR</button><button data-k="back">RÉ</button></div>
-<div id="work"><button id="armUp">PÁ / BRAÇO ▲</button><button id="armDown">PÁ / BRAÇO ▼</button><button id="tipper">BASCULAR</button><button id="garageBtn">GARAGEM</button></div>
-<div id="garage"><div class="box"><h1>ESTRADAS DO SUL 3D</h1><p>Máquinas 3D detalhadas. O jogo entra imediatamente; os modelos externos carregam em segundo plano.</p><div class="choices"><button data-v="loader"><b>01 · CARREGADEIRA</b>Wheel Loader articulada</button><button data-v="dump"><b>02 · CAMINHÃO ADT</b>Basculante articulado 6x6</button></div><button id="start">ENTRAR NO JOGO</button><div id="status">Preparando o cenário…</div></div></div>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div id="top"><div><div class="brand">WAREHOUSE STRIKE</div><div class="sub">INDUSTRIAL TEST RANGE // 01</div></div><div id="stats">ALVOS: <span id="score">0</span><br>MUNIÇÃO: ∞</div></div>
+ <div id="message">CENTRO DE TREINAMENTO</div><div id="cross"></div>
+ <div id="bottom"><div id="help">WASD / ANALÓGICO: MOVER<br>MOUSE / ARRASTE: OLHAR 360°<br>FIRE: DISPARAR</div><div id="actions"><button id="fullscreen" aria-label="Tela cheia">⛶</button><button id="reload">RELOAD</button><button id="fire">FIRE</button></div></div>
+ <div id="lookHint">OLHAR LIVRE 360°</div>
+</div>
+<div id="stick"><div id="nub"></div></div>
+<div id="start"><div class="panel"><h1>WAREHOUSE<br>STRIKE</h1><p>Treinamento FPS em um armazém industrial abandonado.<br>Alvos de papel, iluminação volumétrica simulada e cenário destrutível.</p><button id="play">INICIAR MISSÃO</button><p id="tip">No computador: clique para capturar o mouse. No celular: use o analógico e arraste a tela.</p></div></div>
 <script type="module">
-(async function(){
-try {
-const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
-const { MeshoptDecoder } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js');
-const host=document.getElementById('view');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc7dc);scene.fog=new THREE.Fog(0x9bc7dc,100,330);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,800);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xe6f5ff,0x69734b,1.8));
-const sun=new THREE.DirectionalLight(0xffefcf,2.1);sun.position.set(-55,90,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.95)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const groundMat=mat(0x719b4a),dirtMat=mat(0x8b6547),wood=mat(0x463521);
-let terrain=new THREE.Mesh(new THREE.PlaneGeometry(500,500),groundMat);terrain.rotation.x=-Math.PI/2;terrain.position.y=-.15;terrain.receiveShadow=true;scene.add(terrain);
-function road(points,width,color){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],.02,p[1])));let pts=curve.getPoints(180),v=[],idx=[];for(let i=0;i<pts.length;i++){let a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=new THREE.Vector3().subVectors(b,a).normalize(),s=new THREE.Vector3(-d.z,0,d.x).multiplyScalar(width/2);v.push(pts[i].x-s.x,.01,pts[i].z-s.z,pts[i].x+s.x,.01,pts[i].z+s.z);if(i<pts.length-1){let n=i*2;idx.push(n,n+2,n+1,n+1,n+2,n+3)}}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();let m=new THREE.Mesh(g,mat(color));m.receiveShadow=true;scene.add(m)}
-road([[-180,10],[-100,4],[-40,16],[0,10],[45,-6],[100,-4],[180,-30]],10,0x806044);
-road([[-35,125],[-12,65],[0,10],[20,-45],[60,-120]],7,0x96704e);
-const yard=new THREE.Mesh(new THREE.PlaneGeometry(65,48),dirtMat);yard.rotation.x=-Math.PI/2;yard.position.set(18,.015,22);scene.add(yard);
-for(let i=0;i<90;i++){let x=(Math.random()-.5)*360,z=(Math.random()-.5)*330;if(Math.abs(z-10)<12)continue;let b=new THREE.Mesh(new THREE.IcosahedronGeometry(.3+Math.random()*.9,1),mat(i%2?0x496f32:0x5e843c));b.position.set(x,.35,z);b.scale.y=.55;b.castShadow=true;scene.add(b)}
-for(let i=0;i<24;i++){let x=-80+i*7;let post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.35,.16),wood);post.position.set(x,.65,-26);scene.add(post)}
-for(let y of [.55,1.1]){let rail=new THREE.Mesh(new THREE.BoxGeometry(170,.1,.12),wood);rail.position.set(-21,y,-26);scene.add(rail)}
-const loaderURL='https://tevy.dev/models/wheel-loader/v1/lod0.glb';
-const dumpURL='https://tevy.dev/models/dump-truck/v1/lod0.glb';
-let vehicles={},type='loader',speed=0,heading=0,keys={},cameraMode=0,arm=0,bed=0,playing=false;
-const assetURLs={
- loader:'https://www.innerscene.com/api/library/wheel-loader-da80dfd2/download',
- dump:'https://www.innerscene.com/api/library/articulated-dump-truck-30-t-1eaa4e11/download'
-};
-function make(which){
- let root=new THREE.Group();
- root.position.set(0,0,10);
- root.visible=false;
- root.userData.loaded=false;
- scene.add(root);
- vehicles[which]=root;
- const status=document.getElementById('status');
- status.textContent='Preparando decodificadores dos modelos 3D…';
- const gltfLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- status.textContent='Baixando modelos 3D profissionais…';
- gltfLoader.load(assetURLs[which],gltf=>{
-   const model=gltf.scene;
-   model.traverse(o=>{
-     if(o.isMesh){
-       o.castShadow=true;
-       o.receiveShadow=true;
-       if(o.material){o.material.side=THREE.DoubleSide}
-     }
-   });
-   // Normalize the real GLB model: keep its wheels on the ground and
-   // scale by its longest horizontal axis without flattening proportions.
-   let bounds=new THREE.Box3().setFromObject(model);
-   let size=bounds.getSize(new THREE.Vector3());
-   if(size.x>size.z) model.rotation.y=Math.PI/2;
-   bounds=new THREE.Box3().setFromObject(model);
-   size=bounds.getSize(new THREE.Vector3());
-   const targetLength=which==='loader'?7.8:9.5;
-   const actualLength=Math.max(size.x,size.z);
-   model.scale.setScalar(targetLength/actualLength);
-   bounds=new THREE.Box3().setFromObject(model);
-   const center=bounds.getCenter(new THREE.Vector3());
-   model.position.x-=center.x;
-   model.position.z-=center.z;
-   model.position.y-=bounds.min.y;
-   root.add(model);
-   root.userData.model=model;
-   root.userData.loaded=true;
-   root.visible=(type===which);
-   root.userData.parts={};
-   model.traverse(o=>{root.userData.parts[o.name.toLowerCase()]=o});
-   status.textContent='Modelos 3D detalhados carregados.';
- },xhr=>{
-   if(xhr.total)status.textContent='Baixando modelo '+which+'… '+Math.round(xhr.loaded/xhr.total*100)+'%';
- },err=>{
-   console.error('Erro ao carregar modelo 3D:',which,err);
-   status.textContent='Não foi possível baixar o modelo 3D. Verifique a internet e tente novamente; nenhum veículo quadrado será usado.';
- });
- return root;
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x171a1c);scene.fog=new THREE.FogExp2(0x171a1c,.027);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,120);camera.position.set(0,1.7,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.querySelector('#game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9ba9b5,0x30241a,1.25));
+const sun=new THREE.DirectionalLight(0xffd49a,3.2);sun.position.set(-7,12,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=16;sun.shadow.camera.bottom=-16;scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const concrete=mat(0x55534d),rust=mat(0x593c2b),dark=mat(0x252729),wood=mat(0x68452b),gold=mat(0xc39438,.3,.8);
+function box(w,h,d,x,y,z,material,shadow=true){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
+box(34,.5,30,0,-.28,-5,mat(0x383a38));
+box(34,.4,30,0,8,-5,mat(0x292c2d));
+for(let x=-16;x<=16;x+=4){box(.35,8,.4,x,3.8,-5,concrete);box(34,.22,.28,0,7.5,-5,mat(0x4b4d4b));}
+box(.4,8,30,-17,3.8,-5,rust);box(.4,8,30,17,3.8,-5,rust);box(34,8,.4,0,3.8,-20,rust);
+// brick-like wall relief
+for(let row=0;row<13;row++)for(let col=0;col<18;col++){let x=-16.1+col*1.85+(row%2)*.9;box(1.72,.42,.12,x,.55+row*.58,-19.72,mat((row+col)%3?0x674735:0x76513a),false)}
+// windows with grid and warm shafts
+for(let x of [-11,-5,1,7,13]){
+ box(3.4,2.7,.12,x,5.8,-19.65,mat(0x8e9a9b,.25));
+ for(let dx of [-1.5,0,1.5])box(.07,2.8,.1,x+dx,5.8,-19.52,dark,false);
+ for(let y of [4.5,5.8,7.1])box(3.5,.07,.1,x,y,-19.5,dark,false);
+ let beam=new THREE.Mesh(new THREE.ConeGeometry(2.2,13,24,1,true),new THREE.MeshBasicMaterial({color:0xffd49a,transparent:true,opacity:.075,side:THREE.DoubleSide,depthWrite:false}));beam.position.set(x*.9,1.7,-12);beam.rotation.x=Math.PI;scene.add(beam);
 }
-make('loader');make('dump');
-function choose(t){type=t;Object.keys(vehicles).forEach(k=>vehicles[k].visible=k===t&&vehicles[k].userData.loaded);vehicles[t].position.set(0,0,10);vehicles[t].rotation.y=Math.PI;speed=0;document.getElementById('vname').textContent=t==='loader'?'CARREGADEIRA ARTICULADA':'CAMINHÃO ARTICULADO ADT';if(!vehicles[t].userData.loaded)document.getElementById('status').textContent='Baixando modelo 3D real '+(t==='loader'?'da carregadeira':'do caminhão')+'…'}
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>choose(b.dataset.v));choose('loader');
-document.getElementById('start').onclick=()=>{playing=true;document.getElementById('garage').style.display='none'};
-document.getElementById('garageBtn').onclick=()=>document.getElementById('garage').style.display='grid';
-document.getElementById('swap').onclick=()=>choose(type==='loader'?'dump':'loader');
-document.getElementById('reset').onclick=()=>{vehicles[type].position.set(0,0,10);vehicles[type].rotation.y=Math.PI;speed=0};
-document.getElementById('camera').onclick=()=>{cameraMode=(cameraMode+1)%3;document.getElementById('camera').textContent=['CÂMERA: EXTERNA','CÂMERA: LONGE','CÂMERA: INTERNA'][cameraMode]};
-document.getElementById('armUp').onclick=()=>arm=Math.min(1,arm+.12);document.getElementById('armDown').onclick=()=>arm=Math.max(-.4,arm-.12);document.getElementById('tipper').onclick=()=>bed=bed?0:1;
-document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys[k]=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+for(let x=-14;x<=14;x+=2)box(.035,.05,30,x,7.85,-5,mat(0x55595a),false);
+for(let z=-18;z<8;z+=3)box(34,.05,.05,0,7.82,z,mat(0x55595a),false);
+// crates and blocks
+const destructibles=[];
+for(let i=0;i<9;i++){let x=(i%3-1)*3.2+7,z=-7-Math.floor(i/3)*3;let b=box(1.7,1.7,1.7,x,.85,z,concrete);destructibles.push(b)}
+for(let i=0;i<5;i++){let b=box(1.6,1.4,1.4,-10+i*1.9,.7,-9,wood);b.rotation.y=(i%2)*.2}
+for(let i=0;i<4;i++)box(2.2,1.1,1.1,10+i%2*2,.55,-15-Math.floor(i/2)*1.5,wood);
+// paper targets
+const targets=[];
+for(let i=0;i<4;i++){let g=new THREE.Group();g.position.set(-7+i*4.5,1.8,-14.5);let board=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.55,.08),mat(0xd9d0b9));g.add(board);let ring=new THREE.Mesh(new THREE.RingGeometry(.12,.48,40),new THREE.MeshBasicMaterial({color:0x282521}));ring.position.z=.05;g.add(ring);let bull=new THREE.Mesh(new THREE.CircleGeometry(.12,32),new THREE.MeshBasicMaterial({color:0x9c3c2c}));bull.position.z=.055;g.add(bull);scene.add(g);targets.push(g)}
+// weapon procedural model
+const gun=new THREE.Group();camera.add(gun);scene.add(camera);gun.position.set(.24,-.32,-.78);gun.scale.set(1.48,1.48,1.48);gun.rotation.set(-.04,-.08,0);
+let slide=new THREE.Mesh(new THREE.BoxGeometry(.22,.17,.65),mat(0x303337,.32,.8));slide.position.set(0,.08,-.12);gun.add(slide);
+let grip=new THREE.Mesh(new THREE.BoxGeometry(.19,.34,.23),mat(0x17191c,.85));grip.position.set(0,-.13,.13);grip.rotation.x=-.18;gun.add(grip);
+let barrel=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.18,24),gold);barrel.rotation.x=Math.PI/2;barrel.position.set(0,.08,-.51);gun.add(barrel);
+let sight=box(.13,.07,.16,0,0,0,gold,false);sight.position.set(0,.2,-.13);gun.add(sight);
+let lens=new THREE.Mesh(new THREE.BoxGeometry(.09,.07,.02),new THREE.MeshBasicMaterial({color:0x55ff9a,transparent:true,opacity:.8}));lens.position.set(0,.22,-.21);gun.add(lens);
+for(let i=0;i<5;i++){let line=box(.17,.012,.035,0,0,0,mat(0x777b80,.4,.8),false);line.position.set(0,.17,-.33+i*.09);gun.add(line)}
+// gloves
+let glove=new THREE.Mesh(new THREE.BoxGeometry(.25,.19,.34),mat(0x252b27));glove.position.set(-.1,-.23,.26);gun.add(glove);
+let dustGeo=new THREE.BufferGeometry(),dust=[];for(let i=0;i<650;i++)dust.push((Math.random()-.5)*30,Math.random()*7,(Math.random()-.5)*27-5);dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dust,3));let dustPts=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd9c9a7,size:.035,transparent:true,opacity:.45}));scene.add(dustPts);
+let sparks=[],debris=[],smoke=[];const ray=new THREE.Raycaster();let score=0,recoil=0,ammo=12,reloading=false,vel=new THREE.Vector3(),yaw=0,pitch=0,keys={},started=false,dragPointer=null,lastX=0,lastY=0;
+const lookSpeed=.0032;
+function look(dx,dy){yaw-=dx*lookSpeed;pitch-=dy*lookSpeed;pitch=THREE.MathUtils.clamp(pitch,-Math.PI/2+.035,Math.PI/2-.035)}
+function updateAmmo(){document.querySelector('#stats').innerHTML='ALVOS: <span id="score">'+score+'</span><br>MUNIÇÃO: '+ammo+' / 12'}
+function reload(){if(!started||reloading||ammo===12)return;reloading=true;document.querySelector('#message').textContent='RECARREGANDO...';setTimeout(()=>{ammo=12;reloading=false;updateAmmo();document.querySelector('#message').textContent='CENTRO DE TREINAMENTO'},850)}
+function shoot(){if(!started||reloading)return;if(ammo<=0){reload();return}ammo--;updateAmmo();recoil=.16;let origin=camera.position.clone(),dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);ray.set(origin,dir);let hits=ray.intersectObjects([...targets,...destructibles],true);let end=origin.clone().add(dir.clone().multiplyScalar(22));if(hits.length){let h=hits[0];end.copy(h.point);let target=targets.find(t=>t===h.object.parent||t===h.object.parent?.parent);if(target){target.visible=false;score++;updateAmmo();}let block=destructibles.find(b=>b===h.object);if(block){scene.remove(block);destructibles.splice(destructibles.indexOf(block),1);for(let n=0;n<8;n++){let p=box(.18,.18,.18,block.position.x,block.position.y,block.position.z,concrete);debris.push({o:p,v:new THREE.Vector3((Math.random()-.5)*4,Math.random()*4,(Math.random()-.5)*4),life:2})}}}
+let points=[origin.clone().add(dir.clone().multiplyScalar(.6)),end];let geo=new THREE.BufferGeometry().setFromPoints(points);let beam=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x7dff75}));scene.add(beam);setTimeout(()=>{scene.remove(beam);geo.dispose()},160);
+for(let n=0;n<12;n++){let p=new THREE.Mesh(new THREE.SphereGeometry(.025,6,6),new THREE.MeshBasicMaterial({color:n%2?0xffd27a:0xff8c35}));p.position.copy(end);scene.add(p);sparks.push({o:p,v:new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,(Math.random()-.5)*3),life:.35})}
+let puff=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xaaaaaa,transparent:true,opacity:.35}));puff.position.copy(gun.localToWorld(new THREE.Vector3(0,.08,-.6)));scene.add(puff);smoke.push({o:puff,life:.7});
+}
+document.querySelector('#fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});document.querySelector('#reload').addEventListener('pointerdown',e=>{e.preventDefault();reload()});renderer.domElement.addEventListener('click',()=>{if(!started)return;if(matchMedia('(pointer:fine)').matches&&document.pointerLockElement!==renderer.domElement){renderer.domElement.requestPointerLock?.();return}shoot()});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement)look(e.movementX,e.movementY)});
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch' && started && !e.target.closest('button')){dragPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId)}
+});
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch' && dragPointer===e.pointerId){look(e.clientX-lastX,e.clientY-lastY);lastX=e.clientX;lastY=e.clientY}
+});
+function endLook(e){if(dragPointer===e.pointerId)dragPointer=null}
+renderer.domElement.addEventListener('pointerup',endLook);renderer.domElement.addEventListener('pointercancel',endLook);
+document.querySelector('#fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.();else await document.exitFullscreen?.()}catch(err){}});
+document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let joy={x:0,y:0};stick.addEventListener('pointerdown',e=>{stick.setPointerCapture(e.pointerId);moveJoy(e)});stick.addEventListener('pointermove',e=>{if(e.buttons)moveJoy(e)});stick.addEventListener('pointerup',resetJoy);stick.addEventListener('pointercancel',resetJoy);function resetJoy(){joy={x:0,y:0};nub.style.transform='translate(0,0)'}function moveJoy(e){let r=stick.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),l=Math.hypot(x,y),k=Math.min(1,48/(l||1));joy={x:x*k/48,y:y*k/48};nub.style.transform=`translate(${joy.x*48}px,${joy.y*48}px)`}
+document.querySelector('#play').onclick=()=>{started=true;document.querySelector('#start').style.display='none';if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);move.addScaledVector(forward,-joy.y);move.addScaledVector(right,joy.x);if(move.length()>0){move.normalize().multiplyScalar((keys.shift?6.2:4.2)*dt);camera.position.add(move)}camera.position.x=THREE.MathUtils.clamp(camera.position.x,-15,15);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-18,7);camera.position.y=1.7;
+recoil=Math.max(0,recoil-dt*.8);gun.position.z=-.78+recoil;gun.rotation.x=-.04-recoil*.8;
+for(let arr of [sparks,debris,smoke])for(let i=arr.length-1;i>=0;i--){let p=arr[i];p.life-=dt;if(p.v){p.o.position.addScaledVector(p.v,dt);p.v.y-=5*dt}if(p.o.scale&&arr===smoke)p.o.scale.multiplyScalar(1+dt*1.8);if(p.life<=0){scene.remove(p.o);arr.splice(i,1)}}
+dustPts.rotation.y+=dt*.012;renderer.render(scene,camera)}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-const clock=new THREE.Clock();
-function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04),v=vehicles[type];if(playing&&v){let a=(keys.go?1:0)-(keys.back?1:0);if(keys.brake)speed*=.8;else speed+=a*dt*7;speed*=Math.pow(.986,dt*60);speed=THREE.MathUtils.clamp(speed,-8,22);let turn=(keys.left?1:0)-(keys.right?1:0);v.rotation.y+=turn*dt*(.65+Math.abs(speed)*.035)*(speed<0?-1:1);v.position.x+=Math.sin(v.rotation.y)*speed*dt;v.position.z+=Math.cos(v.rotation.y)*speed*dt;
-let parts=v.userData.parts||{};if(type==='loader'){if(parts['lift_arms'])parts['lift_arms'].rotation.x=-arm*.5;if(parts['bucket'])parts['bucket'].rotation.x=arm*.35}else if(parts['bed'])parts['bed'].rotation.x=bed*.4;
-document.getElementById('speed').textContent=Math.round(Math.abs(speed)*2.2);document.getElementById('gear').textContent='MARCHA '+(speed>1?'D':speed< -1?'R':'N')}
-if(v){let pos=v.position,yaw=v.rotation.y,target,look;if(cameraMode===0){target=new THREE.Vector3(pos.x-Math.sin(yaw)*10,5.4,pos.z-Math.cos(yaw)*10);look=new THREE.Vector3(pos.x,1.3,pos.z)}else if(cameraMode===1){target=new THREE.Vector3(pos.x-Math.sin(yaw)*17,10,pos.z-Math.cos(yaw)*17);look=new THREE.Vector3(pos.x,0,pos.z)}else{target=new THREE.Vector3(pos.x+Math.sin(yaw)*.4,2.5,pos.z+Math.cos(yaw)*.4);look=new THREE.Vector3(pos.x+Math.sin(yaw)*12,2,pos.z+Math.cos(yaw)*12)}camera.position.lerp(target,.12);camera.lookAt(look)}
-renderer.render(scene,camera)}
-frame();document.getElementById('status').textContent='Carregando modelos 3D reais. Aguarde a confirmação antes de entrar.';
-} catch(err) {
- console.error('Falha ao iniciar o jogo:',err);
- const status=document.getElementById('status');
- if(status) status.textContent='Falha no motor 3D: '+(err && err.message ? err.message : 'erro desconhecido')+'. Atualize a página e confira a conexão.';
-}
-})();
 </script></body></html>
